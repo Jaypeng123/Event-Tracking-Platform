@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>待處理列表捲動交互</title>
+<meta name="claude:search" content="慢病管理後台「待處理」列表的可操作交互原型。捲動時搜尋列與進階搜尋會跟著捲走，表頭吸頂固定在頁籤下方，捲過一定距離後右下角出現回到頂部按鈕。附交互說明面板，可切換回到頂部按鈕的出現時機，方便與開發確認。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--teal:#00838f;--teal-d:#006e78;--teal-l:#e6f3f4;--ink:#1f2a30;--sub:#6b7780;--line:#e6eaec;--bg:#f2f5f6;--red:#e53935;--orange:#f57c00;--purple:#a020f0;--head:#f6f8f9}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+svg{flex:none}
+
+/* top bar */
+.top{height:56px;background:var(--teal);color:#fff;display:flex;align-items:center;gap:12px;padding:0 20px}
+.logo{width:32px;height:32px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--teal)}
+.org{font-size:18px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:340px}
+.top .sp{flex:1}
+.bell{position:relative;display:grid;place-items:center;width:36px;height:36px}
+.bell b{position:absolute;top:0;right:0;background:var(--red);color:#fff;font-size:11px;font-weight:500;border-radius:9px;min-width:17px;height:17px;display:grid;place-items:center;padding:0 4px}
+.av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#f3d9c4,#b98d6e);border:2px solid #fff}
+.uname{font-size:16px;white-space:nowrap}
+.role{background:rgba(255,255,255,.14);border-radius:4px;padding:4px 10px;white-space:nowrap}
+
+.shell{display:flex;height:calc(100% - 56px)}
+
+/* sidebar */
+.side{width:210px;background:#fff;display:flex;flex-direction:column;border-right:1px solid var(--line);transition:width .2s}
+.side nav{flex:1;overflow-y:auto;padding:12px 0}
+.ni{display:flex;align-items:center;gap:12px;height:52px;padding:0 20px;font-size:16px;white-space:nowrap;width:100%;text-align:left}
+.ni:hover{background:#f6f9f9}
+.ni .chev{margin-left:auto;transition:transform .2s}
+.ni.sub{padding-left:52px}
+.ni.on{background:var(--teal-l);color:var(--teal);font-weight:500}
+.side .fold{border-top:1px solid var(--line);height:56px}
+.side.mini{width:64px}
+.side.mini .lbl,.side.mini .chev,.side.mini .ni.sub{display:none}
+
+/* main card */
+.main{flex:1;padding:12px;display:flex}
+.card{flex:1;background:#fff;border-radius:8px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.chead{display:flex;align-items:center;padding:16px 24px 4px}
+.chead h1{font-size:20px;font-weight:700;margin:0;flex:1}
+.export{display:flex;align-items:center;gap:6px;color:var(--teal);font-size:16px;font-weight:500}
+
+/* tabs */
+.tabsw{display:flex;align-items:center;gap:8px;padding:0 24px;border-bottom:1px solid var(--line);position:relative;z-index:3;background:#fff}
+.arr{width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;flex:none}
+.arr:disabled{background:#c8d3d6;cursor:default}
+.tabs{flex:1;display:flex;gap:4px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{position:relative;flex:none;padding:18px 18px 12px;font-size:16px;white-space:nowrap;display:flex;align-items:center;gap:4px;border-bottom:3px solid transparent}
+.tab.on{color:var(--teal);font-weight:500;border-color:var(--teal)}
+.tab .bd{position:absolute;top:4px;right:0;color:#fff;font-size:11px;border-radius:9px;min-width:18px;height:18px;padding:0 5px;display:grid;place-items:center;font-weight:500}
+.bd.r{background:var(--red)}.bd.o{background:var(--orange)}
+
+/* scroll region */
+.sc{flex:1;overflow-y:auto;position:relative;padding:0 24px}
+.search{padding:16px 0 0}
+.srow{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.sbox{display:flex;align-items:center;width:min(380px,100%);height:42px;border:1px solid #d6dde0;border-radius:4px;padding:0 12px;gap:8px}
+.sbox input{border:0;outline:0;flex:1;font-size:16px;background:none}
+.adv{color:var(--teal);font-weight:500;display:flex;align-items:center;gap:4px;font-size:16px;height:42px}
+.adv svg{transition:transform .2s}
+.adv[aria-expanded=false] svg{transform:rotate(-90deg)}
+.filters{background:#f4f6f7;margin-top:16px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}
+.filters[hidden]{display:none}
+.fl{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.fl input{height:40px;border:1px solid #d6dde0;border-radius:4px;padding:0 12px;background:#fff;font-size:16px;width:220px}
+.range{display:flex;align-items:center;height:40px;border:1px solid #d6dde0;border-radius:4px;background:#fff;padding:0 12px;gap:10px;color:#9aa4aa}
+.range input{border:0;width:110px;padding:0;height:auto;text-align:center}
+.btn{height:40px;padding:0 32px;border-radius:4px;font-weight:500;font-size:16px}
+.btn.ghost{border:1px solid var(--teal);color:var(--teal);background:#fff}
+.btn.pri{background:var(--teal);color:#fff}
+.btn.pri:hover{background:var(--teal-d)}
+
+/* table */
+table{width:100%;border-collapse:separate;border-spacing:0;margin-top:20px}
+th{position:sticky;top:0;z-index:2;background:var(--head);text-align:left;font-weight:500;padding:14px 12px;border-bottom:1px solid var(--line);white-space:nowrap;transition:box-shadow .15s}
+table.stuck th{box-shadow:0 4px 6px -2px rgba(0,40,50,.12)}
+td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr:hover td{background:#fafcfc}
+.tg{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:3px;color:#fff;font-size:14px;margin-right:4px}
+.tg.r{background:var(--red)}.tg.o{background:var(--orange)}.tg.p{background:var(--purple)}
+.more{color:var(--sub);letter-spacing:1px}
+.nm{display:flex;align-items:center;gap:6px;font-size:16px}
+.meta{color:var(--sub);font-size:14px}
+.dz span+span::before{content:"";display:inline-block;width:1px;height:14px;background:#c5ccd0;margin:0 8px;vertical-align:-2px}
+.rp{display:inline-block;padding:2px 10px;border-radius:4px;font-size:14px;margin:2px 6px 2px 0;white-space:nowrap}
+.rp.w{background:#fff3e0;color:#e65100}
+.rp.g{border:1px solid #d6dde0}
+.op{color:var(--teal);font-weight:500;font-size:16px}
+.empty{text-align:center;color:var(--sub);padding:60px 0}
+
+/* pager */
+.pager{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;padding:12px 24px;border-top:1px solid var(--line);background:#fff;font-size:15px}
+.pg{min-width:40px;height:40px;border-radius:4px;border:1px solid var(--line);display:grid;place-items:center;padding:0 8px}
+.pg.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.pg:disabled{color:#c2c9cd;cursor:default}
+.pager select{height:40px;border:1px solid var(--line);border-radius:4px;padding:0 10px;background:#fff}
+.pager .jump{width:52px;height:40px;border:1px solid var(--line);border-radius:4px;text-align:center}
+.tot{color:var(--sub)}
+
+/* back to top */
+.totop{position:absolute;right:28px;bottom:84px;width:52px;height:52px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,80,90,.3);opacity:0;transform:translateY(12px) scale(.9);pointer-events:none;transition:opacity .2s,transform .2s;z-index:5}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+.totop:hover{background:var(--teal-d)}
+
+/* spec panel */
+.specbtn{position:fixed;left:16px;bottom:16px;z-index:20;background:#1f2a30;color:#fff;border-radius:22px;height:44px;padding:0 18px;display:flex;align-items:center;gap:8px;box-shadow:0 4px 14px rgba(0,0,0,.25);font-weight:500}
+.spec{position:fixed;left:16px;bottom:70px;z-index:20;width:min(380px,calc(100vw - 32px));max-height:calc(100vh - 140px);overflow-y:auto;background:#1f2a30;color:#e8eef0;border-radius:10px;padding:18px 18px 14px;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.spec[hidden]{display:none}
+.spec h2{font-size:16px;margin:0 0 10px;color:#fff}
+.spec ol{margin:0;padding-left:18px}
+.spec li{margin-bottom:8px}
+.spec b{color:#7fe0e8;font-weight:500}
+.spec .opt{display:flex;flex-direction:column;gap:6px;margin:12px 0;padding:12px;background:#2a3840;border-radius:8px}
+.spec label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+.spec input[type=radio]{accent-color:#4fd1db;margin-top:4px}
+.live{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-variant-numeric:tabular-nums;color:#b9c6cb}
+.live span:nth-child(even){color:#fff;text-align:right}
+.mark{position:absolute;left:0;right:0;border-top:2px dashed #ff7a1a;z-index:4;pointer-events:none}
+.mark::after{content:"↑ 捲過這條線，出現回到頂部";position:absolute;right:8px;top:-22px;font-size:12px;color:#ff7a1a;background:#fff;padding:0 4px}
+.mark[hidden]{display:none}
+
+@media(max-width:900px){.side{display:none}.org{max-width:160px}.uname,.role{display:none}.main{padding:0}.card{border-radius:0}.sc,.chead,.tabsw,.pager{padding-left:12px;padding-right:12px}.col-dz{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 21v-4h6v4M8 7h2M14 7h2M8 11h2M14 11h2"/></svg></div>
+  <div class="org">機構名稱機構名稱機構名稱機構名稱機構名稱</div>
+  <div class="sp"></div>
+  <span class="bell"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg><b>6</b></span>
+  <span class="av"></span>
+  <span class="uname">陳卉莉</span>
+  <span class="role">一線人員</span>
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg>
+</header>
+
+<div class="shell">
+  <aside class="side" id="side">
+    <nav id="nav"></nav>
+    <button class="ni fold" id="fold"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M9 12h12M3 18h18M7 9l-3 3 3 3"/></svg><span class="lbl">收起選單</span></button>
+  </aside>
+
+  <main class="main">
+    <section class="card">
+      <div class="chead">
+        <h1>待處理</h1>
+        <button class="export"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8M14 3l4 4M15 12h7M19 9l3 3-3 3"/></svg>匯出</button>
+      </div>
+
+      <div class="tabsw">
+        <button class="arr" id="tl" aria-label="上一組頁籤"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m15 18-6-6 6-6"/></svg></button>
+        <div class="tabs" id="tabs" role="tablist"></div>
+        <button class="arr" id="tr" aria-label="下一組頁籤"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m9 18 6-6-6-6"/></svg></button>
+      </div>
+
+      <div class="sc" id="sc">
+        <div class="mark" id="mark" hidden></div>
+        <div class="search" id="searchArea">
+          <div class="srow">
+            <label class="sbox"><input id="q" placeholder="請輸入姓名/身分證字號" aria-label="搜尋姓名或身分證字號"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8a959b" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></label>
+            <button class="adv" id="adv" aria-expanded="true" aria-controls="filters">進階搜尋<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m6 9 6 6 6-6"/></svg></button>
+          </div>
+          <div class="filters" id="filters">
+            <label class="fl">上報內容：<input id="fc" placeholder="請輸入"></label>
+            <div class="fl">上報時間時間：
+              <div class="range"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><input id="fs" placeholder="開始時間" aria-label="開始時間">至<input id="fe" placeholder="結束時間" aria-label="結束時間"></div>
+            </div>
+            <button class="btn ghost" id="reset">重置</button>
+            <button class="btn pri" id="go">搜尋</button>
+          </div>
+        </div>
+
+        <table id="tbl">
+          <thead><tr><th style="width:140px">標籤</th><th style="width:240px">個案資訊</th><th class="col-dz">疾病史</th><th style="width:200px">上報內容</th><th style="width:80px">操作</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+
+      <footer class="pager" id="pager"></footer>
+
+      <button class="totop" id="totop" aria-label="回到頂部"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+    </section>
+  </main>
+</div>
+
+<button class="specbtn" id="specbtn" aria-expanded="false" aria-controls="spec"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>交互說明</button>
+<div class="spec" id="spec" hidden>
+  <h2>捲動交互規格</h2>
+  <ol>
+    <li><b>固定不動</b>：頂部導覽列、左側選單、頁面標題「待處理」、頁籤列、底部分頁列。</li>
+    <li><b>捲動區</b>：只有頁籤下方到分頁上方的區塊會捲動，包含搜尋列、進階搜尋、表格。</li>
+    <li><b>表頭吸頂</b>：搜尋區捲走後，表頭（標籤／個案資訊…）停在頁籤正下方（原本搜尋框的位置），固定時加一道下方陰影。</li>
+    <li><b>回到頂部</b>：達到下面選的門檻時淡入，捲回門檻以上時淡出；點擊平滑捲回最上方，搜尋區重新出現。</li>
+    <li><b>換頁/改每頁筆數/搜尋</b>：列表自動回到最上方。</li>
+  </ol>
+  <div class="opt" role="radiogroup" aria-label="回到頂部按鈕出現時機">
+    <strong style="color:#fff">回到頂部出現時機</strong>
+    <label><input type="radio" name="th" value="screen" checked><span>捲過 1 個可視高度（建議）<br><small style="color:#9fb0b6">與資料筆數無關，每次出現的手感一致</small></span></label>
+    <label><input type="radio" name="th" value="half"><span>捲過可捲動總長度的一半<br><small style="color:#9fb0b6">10 筆時可能太早，100 筆時要捲很遠才出現</small></span></label>
+    <label><input type="radio" name="th" value="search"><span>搜尋區完全捲出畫面（表頭剛吸頂）<br><small style="color:#9fb0b6">最早出現，此時搜尋框已看不到</small></span></label>
+    <label style="margin-top:4px"><input type="checkbox" id="showMark" checked style="accent-color:#4fd1db;margin-top:4px"><span>在列表中標示門檻線</span></label>
+  </div>
+  <div class="live">
+    <span>目前捲動距離</span><span id="vTop">0px</span>
+    <span>門檻</span><span id="vTh">0px</span>
+    <span>表頭狀態</span><span id="vStick">未吸頂</span>
+    <span>回到頂部</span><span id="vBtn">隱藏</span>
+  </div>
+</div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- sidebar ---------- */
+const ic = {
+  desk:'<rect x="3" y="4" width="18" height="13" rx="1"/><path d="M8 13v-3M12 13V8M16 13v-5M8 21h8"/>',
+  heart:'<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11Z"/><path d="M8 11h2l1-2 2 4 1-2h2"/>',
+  log:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/>',
+  user:'<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M7.5 18a4.5 4.5 0 0 1 9 0"/>',
+  out:'<path d="M14 4H5v16h9M10 12h11M18 9l3 3-3 3"/>'
+};
+const svg = k => `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">${ic[k]}</svg>`;
+const nav = [
+  ['desk','工作台'],['heart','重點關懷看板'],['log','交班日誌'],['user','慢病管理',1],
+  [0,'待處理',0,1],[0,'待追蹤'],[0,'已處理'],[0,'收案總覽'],[0,'自定義人群'],[0,'固定指派人群'],[0,'測量數據'],
+  ['out','數據匯出管理']
+];
+$('nav').innerHTML = nav.map(([k,t,grp,on]) => k
+  ? `<button class="ni">${svg(k)}<span class="lbl">${t}</span>${grp?'<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 15 6-6 6 6"/></svg>':''}</button>`
+  : `<button class="ni sub${on?' on':''}">${t}</button>`).join('');
+$('fold').onclick = () => $('side').classList.toggle('mini');
+
+/* ---------- tabs ---------- */
+const tabs = [
+  ['月度高風險-未處理','99+','r',1],['檢測高風險','13','r'],['異常上報','2','r'],['自訂計畫-未測量','6','o',1],
+  ['月度高風險-已處理','6','o',1],['月度低風險','8','o',1],['檢測低風險','3','o'],['逾期未回訪','5','o'],['新收案','4','r']
+];
+let tabOn = 2;
+const info = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>';
+function drawTabs(){
+  $('tabs').innerHTML = tabs.map(([t,n,c,i],k)=>`<button class="tab${k===tabOn?' on':''}" role="tab" aria-selected="${k===tabOn}" data-k="${k}">${i?info:''}${t}<span class="bd ${c}">${n}</span></button>`).join('');
+}
+drawTabs();
+$('tabs').onclick = e => { const b=e.target.closest('.tab'); if(!b) return; tabOn=+b.dataset.k; drawTabs(); seed=tabOn*97+7; build(); page=1; render(true); };
+const tabArrows = () => { const t=$('tabs'); $('tl').disabled = t.scrollLeft<=2; $('tr').disabled = t.scrollLeft+t.clientWidth>=t.scrollWidth-2; };
+$('tl').onclick = () => $('tabs').scrollBy({left:-$('tabs').clientWidth*.7});
+$('tr').onclick = () => $('tabs').scrollBy({left: $('tabs').clientWidth*.7});
+$('tabs').addEventListener('scroll', tabArrows);
+new ResizeObserver(tabArrows).observe($('tabs'));
+
+/* ---------- sample data ---------- */
+let seed = 201;
+const rnd = () => (seed = (seed*16807) % 2147483647) / 2147483647;
+const pick = a => a[Math.floor(rnd()*a.length)];
+const sur = '陳林黃張李王吳劉蔡楊許鄭謝郭洪曾邱廖賴周徐蘇葉莊呂江何蕭羅高姜彭梁'.split('');
+const giv = ['磊','春耀','雪','淑芬','志明','美玲','建宏','秀英','家豪','麗華','文雄','玉蘭','俊傑','惠美','國華','月娥','明德','素珍','振興','寶珠'];
+const dz = ['糖尿病','高血壓','冠狀動脈繞道','慢性阻塞性肺病','動脈栓塞中風','類風濕性關節炎','慢性腎臟病','高血脂','心房顫動','骨質疏鬆'];
+const warn = ['呼吸不暢','胸悶','頭暈','血壓偏高','血糖偏高','心悸','水腫'];
+const norm = ['體脂','體重','血氧','步數'];
+let data = [];
+function build(){
+  data = Array.from({length:128}, (_,i) => {
+    const n = 1 + Math.floor(rnd()*4);
+    const d = [...new Set(Array.from({length:n},()=>pick(dz)))];
+    const tags = [['重','r']]; if(rnd()>.25) tags.push(['合','o']); if(rnd()>.6) tags.push(['精','p']); if(rnd()>.8) tags.push(['慢','r']);
+    const rep = []; if(rnd()>.45) rep.push([pick(warn),'w']); if(rnd()>.55) rep.push([pick(norm),'g']);
+    return {
+      name: pick(sur)+pick(giv), id: 'A'+(100000000+Math.floor(rnd()*899999999)),
+      sex: rnd()>.5?'男':'女', age: 45+Math.floor(rnd()*45), h: 150+Math.floor(rnd()*35), w: 45+Math.floor(rnd()*40),
+      dz: d, tags, rep
+    };
+  });
+}
+build();
+
+/* ---------- list + pager ---------- */
+let page = 1, size = 20, list = data;
+const card = '<svg width="20" height="20" viewBox="0 0 24 24"><rect x="3" y="2" width="18" height="20" rx="2" fill="#00838f"/><rect x="9" y="1" width="6" height="3" rx="1" fill="#fff"/><circle cx="12" cy="10" r="3" fill="#fff"/><path d="M7 18a5 5 0 0 1 10 0z" fill="#fff"/></svg>';
+function filter(){
+  const q = $('q').value.trim(), fc = $('fc').value.trim();
+  list = data.filter(r => (!q || r.name.includes(q) || r.id.includes(q.toUpperCase())) && (!fc || r.rep.some(x=>x[0].includes(fc))));
+  page = 1; render(true);
+}
+function render(toTop){
+  const pages = Math.max(1, Math.ceil(list.length/size));
+  page = Math.min(page, pages);
+  const rows = list.slice((page-1)*size, page*size);
+  $('rows').innerHTML = rows.length ? rows.map(r => {
+    const tg = r.tags.slice(0,3).map(([t,c])=>`<span class="tg ${c}">${t}</span>`).join('') + (r.tags.length>3?'<span class="more">···</span>':'');
+    return `<tr>
+      <td>${tg}</td>
+      <td><div class="nm">${esc(r.name)} ${card}</div><div class="meta">${r.sex} / ${r.age}歲 / ${r.h}公分 / ${r.w}公斤</div></td>
+      <td class="col-dz dz">${r.dz.map(x=>`<span>${esc(x)}</span>`).join('')}</td>
+      <td>${r.rep.map(([t,c])=>`<span class="rp ${c}">${esc(t)}</span>`).join('')}</td>
+      <td><button class="op">查看</button></td></tr>`;
+  }).join('') : '<tr><td colspan="5" class="empty">查無符合條件的資料</td></tr>';
+
+  const nums = [];
+  for(let i=1;i<=pages;i++) if(i===1||i===pages||Math.abs(i-page)<=2) nums.push(i); else if(nums[nums.length-1]!=='…') nums.push('…');
+  $('pager').innerHTML = `
+    <button class="pg" data-p="${page-1}" ${page===1?'disabled':''} aria-label="上一頁">‹</button>
+    ${nums.map(n=>n==='…'?'<span class="tot">…</span>':`<button class="pg${n===page?' on':''}" data-p="${n}">${n}</button>`).join('')}
+    <button class="pg" data-p="${page+1}" ${page===pages?'disabled':''} aria-label="下一頁">›</button>
+    <select id="size" aria-label="每頁筆數">${[10,20,50,100].map(s=>`<option value="${s}"${s===size?' selected':''}>${s}筆/頁</option>`).join('')}</select>
+    <span>跳至</span><input class="jump" id="jump" inputmode="numeric" aria-label="跳至頁數"><span>頁</span>
+    <span class="tot">共 ${list.length} 筆記錄 第 ${page}/${pages} 頁</span>`;
+  if(toTop) $('sc').scrollTo({top:0});
+  update();
+}
+$('pager').onclick = e => { const b=e.target.closest('.pg'); if(b && !b.disabled){ page=+b.dataset.p; render(true); } };
+$('pager').onchange = e => { if(e.target.id==='size'){ size=+e.target.value; page=1; render(true); } };
+$('pager').onkeydown = e => { if(e.target.id==='jump' && e.key==='Enter'){ const p=parseInt(e.target.value,10); if(p>0){ page=p; render(true); } } };
+
+/* ---------- search ---------- */
+$('q').addEventListener('keydown', e => { if(e.key==='Enter') filter(); });
+$('go').onclick = filter;
+$('reset').onclick = () => { ['q','fc','fs','fe'].forEach(i=>$(i).value=''); filter(); };
+$('adv').onclick = () => { const f=$('filters'), open=f.hidden; f.hidden=!open; $('adv').setAttribute('aria-expanded', open); update(); };
+
+/* ---------- scroll behaviour ---------- */
+const sc = $('sc'), tbl = $('tbl'), totop = $('totop');
+let mode = 'screen';
+function threshold(){
+  if(mode==='half') return Math.max(1, (sc.scrollHeight - sc.clientHeight)/2);
+  if(mode==='search') return tbl.offsetTop;
+  return sc.clientHeight;
+}
+function update(){
+  const top = sc.scrollTop, th = Math.round(threshold());
+  const stuck = top >= tbl.offsetTop - 0.5;
+  tbl.classList.toggle('stuck', stuck);
+  const show = top >= th && sc.scrollHeight > sc.clientHeight;
+  totop.classList.toggle('show', show);
+  const m = $('mark'); m.hidden = !$('showMark').checked || th >= sc.scrollHeight; m.style.top = (th - 1) + 'px';
+  $('vTop').textContent = Math.round(top)+'px';
+  $('vTh').textContent = th+'px';
+  $('vStick').textContent = stuck?'已吸頂':'未吸頂';
+  $('vBtn').textContent = show?'顯示':'隱藏';
+}
+sc.addEventListener('scroll', update, {passive:true});
+const ro = new ResizeObserver(update); ro.observe(sc);
+totop.onclick = () => sc.scrollTo({top:0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+document.querySelectorAll('input[name=th]').forEach(r => r.onchange = () => { mode=r.value; update(); });
+$('showMark').onchange = update;
+$('specbtn').onclick = () => { const s=$('spec'); s.hidden=!s.hidden; $('specbtn').setAttribute('aria-expanded', !s.hidden); };
+
+render();
+}
+</script>
+</body>
+</html>
