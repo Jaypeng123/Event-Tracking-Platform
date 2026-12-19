@@ -1,0 +1,940 @@
+{
+ "symbols": [
+  "circle",
+  "triangle",
+  "square",
+  "pentagon",
+  "hexagon",
+  "star",
+  "diamond",
+  "cross"
+ ],
+ "cards": [
+  {
+   "id": "c01",
+   "title": "霓虹客廳",
+   "clues": [
+    "第 1 格：北牆上，被藍色框圍住的符號。",
+    "第 2 格：東牆上，標著數字 8 的符號。",
+    "第 3 格：抬頭看天花板，正中央的符號。"
+   ],
+   "answer": [
+    "triangle",
+    "hexagon",
+    "star"
+   ],
+   "scene": {
+    "items": [
+     {
+      "shape": "triangle",
+      "color": "red",
+      "surface": "north",
+      "x": -2,
+      "y": 0.5,
+      "frame": "blue"
+     },
+     {
+      "shape": "circle",
+      "color": "green",
+      "surface": "north",
+      "x": 0.5,
+      "y": 1.5
+     },
+     {
+      "shape": "square",
+      "color": "yellow",
+      "surface": "north",
+      "x": 2.5,
+      "y": -0.5,
+      "frame": "red"
+     },
+     {
+      "shape": "star",
+      "color": "white",
+      "surface": "east",
+      "x": -1.5,
+      "y": 1,
+      "label": "3"
+     },
+     {
+      "shape": "hexagon",
+      "color": "blue",
+      "surface": "east",
+      "x": 1.5,
+      "y": -0.8,
+      "label": "8"
+     },
+     {
+      "shape": "diamond",
+      "color": "green",
+      "surface": "east",
+      "x": 0,
+      "y": -1.8
+     },
+     {
+      "shape": "diamond",
+      "color": "purple",
+      "surface": "south",
+      "x": 2,
+      "y": 1
+     },
+     {
+      "shape": "pentagon",
+      "color": "orange",
+      "surface": "south",
+      "x": -2,
+      "y": 0
+     },
+     {
+      "shape": "cross",
+      "color": "pink",
+      "surface": "west",
+      "x": 0,
+      "y": 0.5,
+      "frame": "green"
+     },
+     {
+      "shape": "circle",
+      "color": "blue",
+      "surface": "west",
+      "x": -2.5,
+      "y": -1.5
+     },
+     {
+      "shape": "star",
+      "color": "yellow",
+      "surface": "ceiling",
+      "x": 0,
+      "y": 0
+     },
+     {
+      "shape": "hexagon",
+      "color": "red",
+      "surface": "floor",
+      "x": 1,
+      "y": -1
+     }
+    ],
+    "props": [
+     {
+      "type": "door",
+      "surface": "south",
+      "x": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "c02",
+   "title": "深夜書房",
+   "clues": [
+    "第 1 格：掛在東牆上、被紫色框圍住的符號。",
+    "第 2 格：南牆上，數字比較大的那一個符號。",
+    "第 3 格：低頭看地板，正中央的符號。"
+   ],
+   "answer": [
+    "square",
+    "diamond",
+    "circle"
+   ],
+   "scene": {
+    "items": [
+     {
+      "shape": "pentagon",
+      "color": "blue",
+      "surface": "north",
+      "x": -2.5,
+      "y": 1
+     },
+     {
+      "shape": "star",
+      "color": "red",
+      "surface": "north",
+      "x": 0,
+      "y": 0
+     },
+     {
+      "shape": "circle",
+      "color": "white",
+      "surface": "north",
+      "x": 2.5,
+      "y": 1,
+      "frame": "yellow"
+     },
+     {
+      "shape": "square",
+      "color": "green",
+      "surface": "east",
+      "x": -2,
+      "y": 0,
+      "frame": "purple"
+     },
+     {
+      "shape": "cross",
+      "color": "orange",
+      "surface": "east",
+      "x": 1,
+      "y": 1.5
+     },
+     {
+      "shape": "triangle",
+      "color": "blue",
+      "surface": "east",
+      "x": 2.5,
+      "y": -1.5
+     },
+     {
+      "shape": "hexagon",
+      "color": "yellow",
+      "surface": "south",
+      "x": -2,
+      "y": 1,
+      "label": "2"
+     },
+     {
+      "shape": "diamond",
+      "color": "red",
+      "surface": "south",
+      "x": 1.5,
+      "y": 0,
+      "label": "9"
+     },
+     {
+      "shape": "circle",
+      "color": "purple",
+      "surface": "west",
+      "x": -1,
+      "y": -1
+     },
+     {
+      "shape": "pentagon",
+      "color": "green",
+      "surface": "west",
+      "x": 2,
+      "y": 1,
+      "frame": "purple"
+     },
+     {
+      "shape": "cross",
+      "color": "white",
+      "surface": "ceiling",
+      "x": 1.5,
+      "y": 1.5
+     },
+     {
+      "shape": "circle",
+      "color": "orange",
+      "surface": "floor",
+      "x": 0,
+      "y": 0
+     }
+    ],
+    "props": [
+     {
+      "type": "window",
+      "surface": "north",
+      "x": 0,
+      "y": 1.35
+     }
+    ]
+   }
+  },
+  {
+   "id": "c03",
+   "title": "星港控制室",
+   "clues": [
+    "第 1 格：北牆上，被白色框圍住的符號。",
+    "第 2 格：東牆上位置最高的那個符號。",
+    "第 3 格：天花板上粉紅色的符號。"
+   ],
+   "answer": [
+    "triangle",
+    "circle",
+    "hexagon"
+   ],
+   "scene": {
+    "items": [
+     {
+      "shape": "hexagon",
+      "color": "green",
+      "surface": "north",
+      "x": -2,
+      "y": -1
+     },
+     {
+      "shape": "triangle",
+      "color": "yellow",
+      "surface": "north",
+      "x": 0.5,
+      "y": 1,
+      "frame": "white"
+     },
+     {
+      "shape": "cross",
+      "color": "blue",
+      "surface": "north",
+      "x": 2.5,
+      "y": -0.5
+     },
+     {
+      "shape": "circle",
+      "color": "red",
+      "surface": "east",
+      "x": -2.5,
+      "y": 1.5
+     },
+     {
+      "shape": "star",
+      "color": "purple",
+      "surface": "east",
+      "x": 0,
+      "y": 0,
+      "frame": "green"
+     },
+     {
+      "shape": "pentagon",
+      "color": "white",
+      "surface": "east",
+      "x": 2,
+      "y": -1.5
+     },
+     {
+      "shape": "square",
+      "color": "orange",
+      "surface": "south",
+      "x": -1,
+      "y": 1.2,
+      "label": "4"
+     },
+     {
+      "shape": "triangle",
+      "color": "green",
+      "surface": "south",
+      "x": 2,
+      "y": -0.5,
+      "label": "6"
+     },
+     {
+      "shape": "star",
+      "color": "blue",
+      "surface": "west",
+      "x": -2,
+      "y": 0.5
+     },
+     {
+      "shape": "diamond",
+      "color": "yellow",
+      "surface": "west",
+      "x": 1.5,
+      "y": -1,
+      "frame": "white"
+     },
+     {
+      "shape": "hexagon",
+      "color": "pink",
+      "surface": "ceiling",
+      "x": -1.5,
+      "y": 1
+     },
+     {
+      "shape": "pentagon",
+      "color": "blue",
+      "surface": "ceiling",
+      "x": 1.5,
+      "y": -1
+     },
+     {
+      "shape": "square",
+      "color": "red",
+      "surface": "floor",
+      "x": 0,
+      "y": 1
+     }
+    ],
+    "props": []
+   }
+  },
+  {
+   "id": "c04",
+   "title": "溫室花園",
+   "clues": [
+    "第 1 格：南牆上，被紅色框圍住的符號。",
+    "第 2 格：標著數字 3 的符號。",
+    "第 3 格：地板上，比較靠近北牆的那一個符號。"
+   ],
+   "answer": [
+    "star",
+    "diamond",
+    "star"
+   ],
+   "scene": {
+    "items": [
+     {
+      "shape": "diamond",
+      "color": "green",
+      "surface": "north",
+      "x": -2.5,
+      "y": 0
+     },
+     {
+      "shape": "square",
+      "color": "blue",
+      "surface": "north",
+      "x": 0,
+      "y": 1.2,
+      "label": "1"
+     },
+     {
+      "shape": "hexagon",
+      "color": "orange",
+      "surface": "north",
+      "x": 2,
+      "y": -1
+     },
+     {
+      "shape": "pentagon",
+      "color": "yellow",
+      "surface": "east",
+      "x": -1.5,
+      "y": 0.8,
+      "frame": "red"
+     },
+     {
+      "shape": "cross",
+      "color": "green",
+      "surface": "east",
+      "x": 1.5,
+      "y": -1
+     },
+     {
+      "shape": "star",
+      "color": "orange",
+      "surface": "south",
+      "x": -2,
+      "y": 0,
+      "frame": "red"
+     },
+     {
+      "shape": "circle",
+      "color": "yellow",
+      "surface": "south",
+      "x": 0.5,
+      "y": 1.5
+     },
+     {
+      "shape": "triangle",
+      "color": "white",
+      "surface": "south",
+      "x": 2.5,
+      "y": -1,
+      "label": "7"
+     },
+     {
+      "shape": "square",
+      "color": "pink",
+      "surface": "west",
+      "x": -1,
+      "y": 1
+     },
+     {
+      "shape": "diamond",
+      "color": "blue",
+      "surface": "west",
+      "x": 1.5,
+      "y": -0.5,
+      "label": "3"
+     },
+     {
+      "shape": "circle",
+      "color": "green",
+      "surface": "ceiling",
+      "x": 0,
+      "y": 0
+     },
+     {
+      "shape": "cross",
+      "color": "purple",
+      "surface": "floor",
+      "x": -1.5,
+      "y": -1.5
+     },
+     {
+      "shape": "star",
+      "color": "white",
+      "surface": "floor",
+      "x": 1.5,
+      "y": 1.5
+     }
+    ],
+    "props": [
+     {
+      "type": "window",
+      "surface": "north",
+      "x": -1.3,
+      "y": 1.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "c05",
+   "title": "霓虹地鐵站",
+   "clues": [
+    "第 1 格：東牆上，被黃色框圍住的符號。",
+    "第 2 格：西牆上，標著數字 12 的符號。",
+    "第 3 格：和第 2 格同一面牆上的「另一個」符號。"
+   ],
+   "answer": [
+    "hexagon",
+    "triangle",
+    "square"
+   ],
+   "scene": {
+    "items": [
+     {
+      "shape": "circle",
+      "color": "pink",
+      "surface": "north",
+      "x": -2,
+      "y": 1,
+      "label": "12"
+     },
+     {
+      "shape": "square",
+      "color": "white",
+      "surface": "north",
+      "x": 1,
+      "y": -0.5
+     },
+     {
+      "shape": "star",
+      "color": "green",
+      "surface": "north",
+      "x": 2.8,
+      "y": 1.2,
+      "frame": "yellow"
+     },
+     {
+      "shape": "triangle",
+      "color": "orange",
+      "surface": "east",
+      "x": -2,
+      "y": -1
+     },
+     {
+      "shape": "hexagon",
+      "color": "purple",
+      "surface": "east",
+      "x": 0.5,
+      "y": 1,
+      "frame": "yellow"
+     },
+     {
+      "shape": "cross",
+      "color": "red",
+      "surface": "east",
+      "x": 2.5,
+      "y": 0,
+      "label": "21"
+     },
+     {
+      "shape": "pentagon",
+      "color": "green",
+      "surface": "south",
+      "x": -2.5,
+      "y": 1
+     },
+     {
+      "shape": "diamond",
+      "color": "white",
+      "surface": "south",
+      "x": 0,
+      "y": -0.8,
+      "frame": "blue"
+     },
+     {
+      "shape": "circle",
+      "color": "orange",
+      "surface": "south",
+      "x": 2,
+      "y": 1.5
+     },
+     {
+      "shape": "triangle",
+      "color": "purple",
+      "surface": "west",
+      "x": 0,
+      "y": 0,
+      "label": "12"
+     },
+     {
+      "shape": "square",
+      "color": "yellow",
+      "surface": "west",
+      "x": 2.5,
+      "y": -1.5
+     },
+     {
+      "shape": "diamond",
+      "color": "orange",
+      "surface": "ceiling",
+      "x": 0,
+      "y": 1.5
+     },
+     {
+      "shape": "hexagon",
+      "color": "white",
+      "surface": "floor",
+      "x": 0,
+      "y": 0
+     }
+    ],
+    "props": []
+   }
+  },
+  {
+   "id": "c06",
+   "title": "古堡密室",
+   "clues": [
+    "第 1 格：北牆上，被綠色框圍住的符號。",
+    "第 2 格：南牆上，標著數字 5 的符號。",
+    "第 3 格：天花板上藍色的符號。"
+   ],
+   "answer": [
+    "diamond",
+    "triangle",
+    "square"
+   ],
+   "scene": {
+    "items": [
+     {
+      "shape": "cross",
+      "color": "yellow",
+      "surface": "north",
+      "x": -2.5,
+      "y": -1
+     },
+     {
+      "shape": "diamond",
+      "color": "red",
+      "surface": "north",
+      "x": 0,
+      "y": 1,
+      "frame": "green"
+     },
+     {
+      "shape": "pentagon",
+      "color": "purple",
+      "surface": "north",
+      "x": 2.5,
+      "y": 0
+     },
+     {
+      "shape": "star",
+      "color": "blue",
+      "surface": "east",
+      "x": -1,
+      "y": 1.5,
+      "label": "5"
+     },
+     {
+      "shape": "circle",
+      "color": "green",
+      "surface": "east",
+      "x": 2,
+      "y": -0.5
+     },
+     {
+      "shape": "square",
+      "color": "purple",
+      "surface": "south",
+      "x": -2,
+      "y": 0.5,
+      "frame": "green"
+     },
+     {
+      "shape": "hexagon",
+      "color": "red",
+      "surface": "south",
+      "x": 1,
+      "y": -1
+     },
+     {
+      "shape": "triangle",
+      "color": "yellow",
+      "surface": "south",
+      "x": 2.8,
+      "y": 1.2,
+      "label": "5"
+     },
+     {
+      "shape": "star",
+      "color": "orange",
+      "surface": "west",
+      "x": -2,
+      "y": 0
+     },
+     {
+      "shape": "circle",
+      "color": "white",
+      "surface": "west",
+      "x": 1,
+      "y": 1,
+      "frame": "red"
+     },
+     {
+      "shape": "triangle",
+      "color": "green",
+      "surface": "ceiling",
+      "x": -1.5,
+      "y": -1.5
+     },
+     {
+      "shape": "square",
+      "color": "blue",
+      "surface": "ceiling",
+      "x": 1.5,
+      "y": 1.5
+     },
+     {
+      "shape": "pentagon",
+      "color": "yellow",
+      "surface": "floor",
+      "x": 0,
+      "y": 0
+     }
+    ],
+    "props": [
+     {
+      "type": "door",
+      "surface": "west",
+      "x": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "c07",
+   "title": "海底觀測站",
+   "clues": [
+    "第 1 格：北牆（開場時面對的牆）上，最右邊的符號。",
+    "第 2 格：西牆上，被藍色框圍住的符號。",
+    "第 3 格：地板上，比較靠近南牆的那一個符號。"
+   ],
+   "answer": [
+    "square",
+    "hexagon",
+    "diamond"
+   ],
+   "scene": {
+    "items": [
+     {
+      "shape": "hexagon",
+      "color": "blue",
+      "surface": "north",
+      "x": -2,
+      "y": 0.5,
+      "frame": "white"
+     },
+     {
+      "shape": "star",
+      "color": "yellow",
+      "surface": "north",
+      "x": 1.5,
+      "y": 1.5
+     },
+     {
+      "shape": "square",
+      "color": "green",
+      "surface": "north",
+      "x": 2.5,
+      "y": -1,
+      "label": "8"
+     },
+     {
+      "shape": "diamond",
+      "color": "pink",
+      "surface": "east",
+      "x": -2,
+      "y": 0
+     },
+     {
+      "shape": "circle",
+      "color": "orange",
+      "surface": "east",
+      "x": 1.5,
+      "y": 0.8,
+      "frame": "blue"
+     },
+     {
+      "shape": "cross",
+      "color": "white",
+      "surface": "south",
+      "x": 0,
+      "y": 1,
+      "label": "8"
+     },
+     {
+      "shape": "pentagon",
+      "color": "blue",
+      "surface": "south",
+      "x": -2.5,
+      "y": -1
+     },
+     {
+      "shape": "triangle",
+      "color": "red",
+      "surface": "west",
+      "x": -2,
+      "y": 1
+     },
+     {
+      "shape": "hexagon",
+      "color": "yellow",
+      "surface": "west",
+      "x": 2,
+      "y": -0.5,
+      "frame": "blue"
+     },
+     {
+      "shape": "star",
+      "color": "white",
+      "surface": "ceiling",
+      "x": 0,
+      "y": 0
+     },
+     {
+      "shape": "circle",
+      "color": "purple",
+      "surface": "floor",
+      "x": -1,
+      "y": 1
+     },
+     {
+      "shape": "diamond",
+      "color": "green",
+      "surface": "floor",
+      "x": 1.5,
+      "y": -1.5
+     }
+    ],
+    "props": []
+   }
+  },
+  {
+   "id": "c08",
+   "title": "太空艙",
+   "clues": [
+    "第 1 格：東牆上，被紫色框圍住的符號。",
+    "第 2 格：西牆上，標著數字 4 的符號。",
+    "第 3 格：天花板上，比較靠近東牆的那一個符號。"
+   ],
+   "answer": [
+    "pentagon",
+    "diamond",
+    "star"
+   ],
+   "scene": {
+    "items": [
+     {
+      "shape": "triangle",
+      "color": "blue",
+      "surface": "north",
+      "x": -1,
+      "y": -1
+     },
+     {
+      "shape": "circle",
+      "color": "yellow",
+      "surface": "north",
+      "x": 2,
+      "y": 1,
+      "frame": "purple"
+     },
+     {
+      "shape": "square",
+      "color": "red",
+      "surface": "east",
+      "x": -2.5,
+      "y": 1
+     },
+     {
+      "shape": "star",
+      "color": "green",
+      "surface": "east",
+      "x": 0,
+      "y": -0.5,
+      "label": "4"
+     },
+     {
+      "shape": "pentagon",
+      "color": "pink",
+      "surface": "east",
+      "x": 2.5,
+      "y": 1,
+      "frame": "purple"
+     },
+     {
+      "shape": "hexagon",
+      "color": "white",
+      "surface": "south",
+      "x": -1.5,
+      "y": 0
+     },
+     {
+      "shape": "cross",
+      "color": "yellow",
+      "surface": "south",
+      "x": 2,
+      "y": 1.2,
+      "label": "7"
+     },
+     {
+      "shape": "diamond",
+      "color": "orange",
+      "surface": "west",
+      "x": -2,
+      "y": -1,
+      "label": "4"
+     },
+     {
+      "shape": "circle",
+      "color": "green",
+      "surface": "west",
+      "x": 1.5,
+      "y": 1
+     },
+     {
+      "shape": "cross",
+      "color": "red",
+      "surface": "ceiling",
+      "x": -1.5,
+      "y": 0
+     },
+     {
+      "shape": "star",
+      "color": "purple",
+      "surface": "ceiling",
+      "x": 1.5,
+      "y": 0
+     },
+     {
+      "shape": "triangle",
+      "color": "yellow",
+      "surface": "floor",
+      "x": 0,
+      "y": 0
+     }
+    ],
+    "props": [
+     {
+      "type": "window",
+      "surface": "south",
+      "x": 0.3,
+      "y": 1.5
+     }
+    ]
+   }
+  }
+ ]
+}

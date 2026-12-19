@@ -1,0 +1,14 @@
+/node_modules
+/.next/
+/.next-test/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+.env*
+!.env.example
+.vercel
+/test-results/
+/playwright-report/
+/tests/e2e/.output/
+supabase/.temp/
+supabase/.branches/
